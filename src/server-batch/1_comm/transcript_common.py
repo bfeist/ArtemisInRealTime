@@ -7,11 +7,11 @@ import time
 import urllib.request
 from datetime import datetime
 
-from config import HGX_API_KEY, HGX_URL, MissionConfig
+from config import HGX_API_KEY, HGX_MODEL, HGX_URL, MissionConfig
 from mission_context import MissionContextIndex
 from transcript_stages import source_context, transcript_source
 
-DEFAULT_MODEL = "LLM-Alpha-512K"
+DEFAULT_MODEL = "thinkingmachines/Inkling-2-Small"
 C_RESET = "\033[0m"
 C_DIM = "\033[2m"
 C_CYAN = "\033[36m"
@@ -142,7 +142,7 @@ def build_user_prompt(
 def llm_settings(backend: str = "hgx", model: str | None = None) -> tuple[str, str, str]:
     if backend != "hgx":
         raise ValueError("Transcript stages require the HGX provider")
-    return HGX_URL, HGX_API_KEY, model or DEFAULT_MODEL
+    return HGX_URL, HGX_API_KEY, model or HGX_MODEL or DEFAULT_MODEL
 
 
 def stream_llm_assessment(

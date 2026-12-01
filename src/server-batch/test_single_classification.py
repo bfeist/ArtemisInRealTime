@@ -33,7 +33,7 @@ def pao_row(i, **extra):
 
 
 class Client:
-    settings = {"backend": "hgx", "model": "LLM-Alpha-512K", "reasoning_effort": "low", "max_tokens": 16384}
+    settings = {"backend": "hgx", "model": "thinkingmachines/Inkling-2-Small", "reasoning_effort": "low", "max_tokens": 16384}
 
     def __init__(self, *replies):
         self.replies, self.calls = list(replies), []
@@ -134,13 +134,13 @@ class SingleClassificationTest(unittest.TestCase):
              patch.object(enrich.urllib.request, "urlopen", return_value=io.BytesIO(
                  b'data: {"choices":[{"delta":{"content":"{}"},"finish_reason":"stop"}]}\n'
                  b'data: [DONE]\n')) as opened:
-            enrich.stream_llm_assessment("test", backend="hgx", model="LLM-Alpha-512K", quiet=True,
+            enrich.stream_llm_assessment("test", backend="hgx", model="thinkingmachines/Inkling-2-Small", quiet=True,
                                          response_format=schema, reasoning_effort="low")
         request = opened.call_args.args[0]
         payload = json.loads(request.data)
         self.assertEqual(request.full_url, "https://hgx.invalid/v1/chat/completions")
         self.assertEqual(payload["response_format"], schema)
-        self.assertEqual(payload["model"], "LLM-Alpha-512K")
+        self.assertEqual(payload["model"], "thinkingmachines/Inkling-2-Small")
         self.assertEqual(payload["reasoning_effort"], "low")
 
     def test_social_turn_can_have_its_own_thread(self):
@@ -384,7 +384,7 @@ class CanonicalPipelineTest(unittest.TestCase):
              patch("history_sources.reference_pdfs", return_value=[]), \
              patch.object(common.transcript, "stream_llm_assessment", side_effect=stream), \
              patch.object(sys, "argv", ["run_all.py", "--mission", "artemis-ii", "--step", "comm-history",
-                 "--backend", "hgx", "--model", "LLM-Alpha-512K", "--reasoning-effort", "low",
+                 "--backend", "hgx", "--model", "thinkingmachines/Inkling-2-Small", "--reasoning-effort", "low",
                  "--work-plan", str(plan), "--history-limit", "10"]), \
              contextlib.redirect_stdout(io.StringIO()):
             runner.main()

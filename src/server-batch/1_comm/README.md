@@ -170,8 +170,7 @@ explicit. Existing imported work can be published without this model flow.
 
 ### 1d: Classify transcripts (`1d_enrich_transcripts.py`)
 
-Reads internal `processed/transcripts/inputs/comm.csv` and `PAO.csv`. Uses **HGX**, model alias **LLM-Alpha-512K
-(GLM-5.3-Flash)**, low reasoning, and the tested constrained `transcript_labels`
+Reads internal `processed/transcripts/inputs/comm.csv` and `PAO.csv`. Uses **HGX**, model `thinkingmachines/Inkling-2-Small`, low reasoning, and the tested constrained `transcript_labels`
 JSON schema. A normal 50-row window needs one model request. Source-balanced
 context includes neighboring turns from each target recording within ten minutes.
 

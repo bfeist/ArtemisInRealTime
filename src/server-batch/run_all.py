@@ -187,7 +187,7 @@ def main():
         help="List available steps and exit",
     )
     parser.add_argument("--backend", choices=["hgx"], default="hgx")
-    parser.add_argument("--model", default=None, help="HGX model for transcript stages (default: LLM-Alpha-512K)")
+    parser.add_argument("--model", default=None, help="HGX model for transcript stages (default: thinkingmachines/Inkling-2-Small)")
     parser.add_argument("--hide-reasoning", action="store_true")
     parser.add_argument("--reasoning-effort", choices=["auto", "low", "medium", "high"], default="low")
     parser.add_argument("--history-limit", type=int, help="Limit pending work items per transcript model stage")

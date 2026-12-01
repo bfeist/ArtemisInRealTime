@@ -19,6 +19,7 @@ IO_KEY = os.environ.get("IO_KEY", "")
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
 HGX_URL = os.environ.get("HGX_URL", "").rstrip("/")
 HGX_API_KEY = os.environ.get("HGX_API_KEY", "")
+HGX_MODEL = os.environ.get("HGX_MODEL", "").strip()
 
 # ── Directories ───────────────────────────────────────────────────────────────
 DATA_DIR = Path(os.environ.get("DATA_DIR", REPO_ROOT.parent / "ArtemisInRealTime_assets"))

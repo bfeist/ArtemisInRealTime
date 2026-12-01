@@ -194,7 +194,7 @@ uv run run_all.py --mission artemis-ii --step comm-history --work-plan reviewed-
 Communications history runs **1d (classification) -> 1e (discovery) ->
 1f (source verification) -> 1g (hierarchy) -> 1h (timeline) -> 1i (transcripts)**.
 The `comm-history` group includes every stage and resumes validated work by
-default. Classification uses HGX, `LLM-Alpha-512K` (GLM-5.3-Flash), low reasoning
+default. Classification uses HGX, `thinkingmachines/Inkling-2-Small`, low reasoning
 and a constrained JSON schema. Event discovery and verification consume these
 labels without routinely classifying the utterances again.
 

@@ -70,9 +70,9 @@ class TranscriptEnrichmentTest(unittest.TestCase):
                  contextlib.redirect_stdout(io.StringIO()):
                 seen = []
                 load.return_value.main.side_effect = lambda: seen.extend(sys.argv)
-                self.assertTrue(runner.run_step(step, "fake", "test", "artemis-ii", "hgx", "LLM-Alpha-512K"))
+                self.assertTrue(runner.run_step(step, "fake", "test", "artemis-ii", "hgx", "thinkingmachines/Inkling-2-Small"))
                 self.assertEqual(seen, ["run_all.py", "--mission", "artemis-ii",
-                                        "--backend", "hgx", "--model", "LLM-Alpha-512K"])
+                                        "--backend", "hgx", "--model", "thinkingmachines/Inkling-2-Small"])
 
 
     def test_prompt_marks_captured_context_and_keeps_references_supplementary(self):
